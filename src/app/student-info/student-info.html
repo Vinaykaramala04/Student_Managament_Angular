@@ -1,0 +1,68 @@
+<h2>Add New Student</h2>
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Name:</label>
+    <input type="text" formControlName="name">
+    <div *ngIf="studentForm.get('name')?.invalid && studentForm.get('name')?.touched" style="color: red;">
+      Name is required (min 2 characters)
+    </div>
+  </div>
+  
+  <div>
+    <label>Roll Number:</label>
+    <input type="text" formControlName="roll">
+    <div *ngIf="studentForm.get('roll')?.invalid && studentForm.get('roll')?.touched" style="color: red;">
+      Roll number must be 4 digits
+    </div>
+  </div>
+  
+  <div>
+    <label>Subject:</label>
+    <input type="text" formControlName="subject">
+    <div *ngIf="studentForm.get('subject')?.invalid && studentForm.get('subject')?.touched" style="color: red;">
+      Subject is required
+    </div>
+  </div>
+  
+  <div>
+    <label>Marks:</label>
+    <input type="number" formControlName="marks">
+    <div *ngIf="studentForm.get('marks')?.invalid && studentForm.get('marks')?.touched" style="color: red;">
+      Marks must be between 0-100
+    </div>
+  </div>
+  
+  <button type="submit" [disabled]="studentForm.invalid">Add Student</button>
+</form>
+
+<h2>Student Details</h2>
+<div style="margin: 20px 0; text-align: center;">
+  <label>Filter by Performance: </label>
+  <select (change)="onPerformanceChange($any($event.target).value)" style="padding: 5px; margin-left: 10px;">
+    <option value="All">All</option>
+    <option value="Excellent">Excellent</option>
+    <option value="Good">Good</option>
+    <option value="Average">Average</option>
+    <option value="Fail">Fail</option>
+  </select>
+</div>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Roll</th>
+    <th>Subject</th>
+    <th>Marks</th>
+    <th>Grade</th>
+    <th>Performance</th>
+    <th>Action</th>
+  </tr>
+  <tr *ngFor="let student of filteredStudents">
+    <td>{{student.name}}</td>
+    <td>{{student.roll}}</td>
+    <td>{{student.subject}}</td>
+    <td>{{student.marks}}</td>
+    <td>{{student.grade}}</td>
+    <td [style.color]="getPerformanceColor(student.marks)">{{student.performance}}</td>
+    <td><button (click)="deleteStudent(student.id)" style="background: red; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Delete</button></td>
+  </tr>
+</table>
